@@ -42,11 +42,14 @@ public class Main {
             );
         }
 
-        Job selectedJob = jobs[0];
-       System.out.println("===============================");
-       System.out.println("PLACEMENT ELIGIBLE RESULT");
-       System.out.println("===============================");
+        System.out.println("AVAILABLE JOBS");
+       for(int i=0;i<jobCount;i++){
+            System.out.println((i+1) + ". " +jobs[i].getCompany() + " - " + jobs[i].getRole());
+       }
+       
        System.out.println();
+       Job selectedJob = jobs[scanner.nextInt() - 1];
+
        System.out.println("Candidate: " + candidate.getName());
        System.out.println("Company: " + selectedJob.getCompany());
        System.out.println("Role: " + selectedJob.getRole());
@@ -56,7 +59,8 @@ public class Main {
        boolean eligible =checker.evaluate(candidate,selectedJob);
         System.out.println("Final Result    :" + (eligible ? "ELIGIBLE" : "NOT ELIGIBLE"));
 
-       System.out.println("===============================");
+        System.out.println();
+        
        scanner.close(); 
     }
 }
