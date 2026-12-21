@@ -19,14 +19,6 @@ public class Main {
         0,
         2026);
 
-        boolean percentagePass=candidate.getPercentage() >=
-               job.getMinimumPercentage();
-        boolean backlogsPass = candidate.getBacklogs() <= 
-               job.getMaximumBacklogs();
-        boolean yearPass = candidate.getGraduationYear() == 
-               job.getRequiredGraduationYear();
-        boolean eligible = percentagePass && backlogsPass && yearPass;                      
-       
        System.out.println("===============================");
        System.out.println("PLACEMENT ELIGIBLE RESULT");
        System.out.println("===============================");
@@ -36,16 +28,10 @@ public class Main {
        System.out.println("Role: " + job.getRole());
        System.out.println();
 
-       String result = "";
-        result = percentagePass ? "PASS" : "FAIL";
-        System.out.println("Percentage      : " + result);
-        result = backlogsPass ? "PASS" : "FAIL";
-        System.out.println("Backlogs        :" + result);
-        result = yearPass ? "PASS" : "FAIL";
-        System.out.println("Graduation Year :" + result);
-        result = eligible ? "ELIGIBLE" : "NOT ELIGIBLE";
-        System.out.println("Final Result    :" + result);
-        
+       EligibilityChecker checker = new EligibilityChecker();
+       boolean eligible =checker.evaluate(candidate,job);
+        System.out.println("Final Result    :" + (eligible ? "ELIGIBLE" : "NOT ELIGIBLE"));
+
        System.out.println("===============================");
        scanner.close(); 
     }
